@@ -1,5 +1,6 @@
 Followings are common errors you may encountered
 
+* **101 (Record is missing)** - As the recid is incremental, if we create a record that has error, it will not be saved and thus the recid has been used and thrown away. You can expect a black hole here.
 * **303 (Database schema is in use by another user)** - This happen when database designer is modifying the field options and in the process of defining the database schema.
 * **401 (No records match the request)** - The query does not match anything returned from FileMaker. Usually, we will just return an empty array.
 * **8003 (Lock conflict with database users or other error)** - Undocumented error code. This happen often when client is still editing the record when we try to save it?
