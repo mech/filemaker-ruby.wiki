@@ -6,7 +6,7 @@ job.save
 job.title # => nil
 ```
 
-If you use `update_attributes` and passed in `nil` value, it will persist to FileMaker rather than being ignored.
+If you use `update_attributes` and pass in `nil` value, it will persist to FileMaker rather than being ignored.
 
 ```ruby
 job = Job.first
