@@ -22,3 +22,5 @@ job.save
 ```
 
 So the best way to persist `nil` value or if you want to wipe out field value, is to use `update_attributes`.
+
+`update_attributes` will only update dirty attributes, while `update` will update the entire attributes.
