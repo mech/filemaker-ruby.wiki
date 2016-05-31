@@ -13,3 +13,15 @@
 If you want to search for email, you need to use `\@` to escape it:
 
 `User.where(email: 'bob\@example.com')`
+
+## Date and Time
+
+If the field type is `Date` or `DateTime`, you can pass in a string like `2016` to search for year 2016 or `2/2016` for Feb 2016 records. We will pass through any `String` and not convert it to date/time.
+
+If you want to search for all today's records, you may be tempted to do:
+
+`Model.where(created_at: Date.today)`
+
+However, this will take into account hours:minutes:second which is unlikely what you want. Instead you can do this:
+
+`Model.where(created_at: Date.today.strftime('%m/%d/%Y'))`
