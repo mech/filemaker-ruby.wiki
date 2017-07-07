@@ -48,6 +48,17 @@ As you can see, to get back the individual field, you do not have to worry about
 Using those low-level `api` can get frustrating pretty fast. If you want some sort of ORM mapping, you can include `Filemaker::Model` to your data model. This will give you many conveniences like a query DSL and persistence framework. You can expect your Rails form to work as well as JSON and XML serialization. Callbacks and validations are also provided.
 
 ```ruby
+#!/usr/bin/env ruby
+
+require 'bundler/setup'
+Bundler.require
+
+Filemaker.registry['default'] = Filemaker::Server.new do |config|
+  config.host         = ENV['FILEMAKER_HOST']
+  config.account_name = ENV['FILEMAKER_ACCOUNT_NAME']
+  config.password     = ENV['FILEMAKER_PASSWORD']
+end
+
 class Job
   include Filemaker::Model
 
@@ -82,11 +93,13 @@ end
 
 The following data types are available:
 
-* `string` - `String` as TEXT
+* `string` or `text` - `String` as TEXT
 * `integer` - `Integer` as NUMBER
+* `number` or `money` - `BigDecimal` as NUMBER
 * `date` - `Date` as DATE
 * `datetime` - `DateTime` as TIME/TIMESTAMP
-* `money` - `BigDecimal` as NUMBER
+* `object` - `Filemaker::Model::Types::Attachment` as CONTAINER
+* `email` - `Filemaker::Model::Types::Email`
 
 CONTAINER will just be a URL string.
 
